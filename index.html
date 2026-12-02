@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Planetarium</title>
+
+    <link rel="icon" href="images/favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Header / main navigation -->
+    <header>
+      <nav>
+        <!--
+          MAINTENANCE NOTE:
+          Main site logo. Display size is controlled in style.css
+          through #nav-logo img.
+        -->
+        <a href="#home" id="nav-logo">
+          <img src="images/LogoNPI.png" alt="Norsk Planetariums Institutt" />
+        </a>
+
+        <!--
+          Navigation links point to section IDs.
+          Smooth scrolling is controlled through html in style.css.
+        -->
+        <div id="nav-btns">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#planets">Planets</a></li>
+            <li><a href="#discover">Discover</a></li>
+            <li><a href="#earth">Earth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!--
+        Hero section
+
+        MAINTENANCE NOTE:
+        The hero background image is defined in style.css.
+        Change the image path under .hero if the image is replaced.
+        Internal placement is handled with Flexbox.
+      -->
+      <section id="home" class="hero" aria-label="Planetarium and planets">
+        <!-- Left half -->
+        <div class="hero-left">
+          <h1>EXPLORE SPACE</h1>
+        </div>
+
+        <!-- Right half -->
+        <div class="hero-right">
+          <p>Discover planets, distant worlds and the mysteries of space.</p>
+
+          <a href="#planets" class="btn">Explore planets</a>
+        </div>
+      </section>
+
+      <!--
+        Section 1
+
+        MAINTENANCE NOTE:
+        Section uses a 50/50 Flexbox layout.
+
+        Left half = two overlapping images.
+        Right half = h3 and paragraph.
+
+        Image overlap is controlled in CSS with negative margin,
+        not absolute positioning.
+      -->
+      <section id="planets" class="section1">
+        <h2>Planets</h2>
+
+        <div class="section1-layout">
+          <!-- Left half: overlapping images -->
+          <div class="section1-images">
+            <div class="image-shadow-box"></div>
+
+            <img
+              src="images/planet_1.webp"
+              alt="Venus"
+              class="section1-image-1"
+            />
+
+            <img
+              src="images/planet_2.webp"
+              alt="Mercury"
+              class="section1-image-2"
+            />
+          </div>
+
+          <!-- Right half: text -->
+          <div class="section1-text">
+            <h3>Our neighbouring worlds</h3>
+
+            <p>
+              One of the saddest lessons of history is this: If we’ve been
+              bamboozled long enough, we tend to reject any evidence of the
+              bamboozle. We’re no longer interested in finding out the truth.
+              The bamboozle has captured us. It’s simply too painful to
+              acknowledge, even to ourselves, that we’ve been taken. Once you
+              give a charlatan power over you, you almost never get it back.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="discover" class="section2">
+        <h2>Discover more</h2>
+
+        <div class="section-layout">
+          <!--
+            MAINTENANCE NOTE:
+            Local MP4 animation used as looping visual media.
+            Video autoplays muted and loops continuously.
+          -->
+          <div class="video-placeholder">
+            <video autoplay muted loop playsinline>
+              <source src="Movies/orbitalEarth.mp4" type="video/mp4" />
+              Your browser does not support HTML video.
+            </video>
+          </div>
+
+          <!-- Right half: text -->
+          <div class="section-text">
+            <h3>A closer look at the universe</h3>
+
+            <p>
+              Explore astronomical observations, planetary systems and the
+              scientific tools used to study the universe.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        Section 3
+
+        MAINTENANCE NOTE:
+        Uses shared .section-layout,
+        .section-text and .section-image classes.
+      -->
+      <section id="earth" class="section3">
+        <h2>Earth</h2>
+
+        <div class="section-layout">
+          <div class="section-text">
+            <h3>Our place in space</h3>
+
+            <p>
+              You do not belong to you. You belong to the universe. The
+              significance of you will remain forever obscure to you, but you
+              may assume you are fulfilling your significance if you apply
+              yourself to converting all you experience to highest advantage to
+              others. Make the world work, for 100% of humanity, in the shortest
+              possible time, through spontaneous cooperation, without ecological
+              offense or the disadvantage of anyone. R. Buckminster Fuller
+            </p>
+          </div>
+
+          <div class="section-image">
+            <img src="images/planet_3.webp" alt="Earth viewed from space" />
+          </div>
+
+          <div class="section-image">
+            <img src="images/planet_4.webp" alt="A second view of Earth" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--
+      Footer
+
+      MAINTENANCE NOTE:
+      Footer layout is controlled through
+      .footer-content in style.css.
+    -->
+    <footer class="site-footer">
+      <div class="footer-content">
+        <p>Norsk Planetariums Institutt</p>
+
+        <ul class="footer-links">
+          <li>
+            <a href="mailto:hello@example.com">Email us</a>
+          </li>
+
+          <li>
+            <a href="#home">Back to top</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

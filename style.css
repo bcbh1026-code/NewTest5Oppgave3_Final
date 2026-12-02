@@ -1,0 +1,639 @@
+/* Global reset - Null coordinates */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Root: global design parameters. Non negotiables */
+
+:root {
+  /* color-scheme */
+
+  --color-bg: #0b0d17;
+  --color-surface: #161a2b;
+  --color-surface-transparent: rgb(22 26 43 / 88%);
+  --color-text: #ffffff;
+  --color-text-muted: #aab0c0;
+  --color-accent: #7f7f7f;
+  --color-accent-hover: #9ba6ff;
+
+  /* font-scheme */
+
+  --font-main: Arial, sans-serif;
+  --font-size-small: 0.875rem;
+  --font-size-body: 1rem;
+  --font-size-heading: 2rem;
+  --font-size-hero: 4rem;
+
+  /* area-distribution */
+
+  --space-small: 0.5rem;
+  --space-medium: 1rem;
+  --space-large: 2rem;
+  --space-section: 5rem;
+
+  /* Half-section paragraph proportions */
+
+  --half-section-paragraph-max-width: 45ch;
+
+  /* Global distance between content and screen edge */
+
+  --page-padding: 2rem;
+
+  /* Areaproportions-total */
+
+  --max-width: 1200px;
+  --hero-height: 600px;
+
+  /* Section 1 image composition */
+
+  --section1-layer-width: 45%;
+  --section1-layer-height: 350px;
+
+  /* radius all areas */
+
+  --radius-small: 0.5rem;
+  --radius-large: 1.5rem;
+}
+
+/* Smooth navigation between section IDs */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* global body parameters */
+
+body {
+  margin: 0;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+
+  font-family: var(--font-main);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+/* Global section normal state
+   MAINTENANCE NOTE:
+   All primary content sections share the same maximum width,
+   horizontal centering and distance from screen edges.
+*/
+
+section {
+  width: calc(100% - (var(--page-padding) * 2));
+  max-width: var(--max-width);
+
+  margin-right: auto;
+  margin-left: auto;
+}
+
+section:not(.hero) {
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+}
+
+section h2 {
+  margin-top: 0;
+  margin-bottom: var(--space-large);
+
+  font-size: var(--font-size-heading);
+}
+
+/* Header
+   MAINTENANCE NOTE:
+   Global header spacing and surface color are controlled through :root.
+*/
+
+header {
+  background-color: var(--color-surface);
+
+  padding: var(--space-medium) var(--page-padding);
+}
+
+/* Navigation
+   MAINTENANCE NOTE:
+   --max-width controls the maximum content width across the navigation.
+*/
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: var(--space-large);
+
+  width: 100%;
+  max-width: var(--max-width);
+
+  margin: 0 auto;
+}
+
+/* Navigation logo
+   MAINTENANCE NOTE:
+   Keep height auto to preserve the original logo proportions.
+*/
+
+#nav-logo {
+  flex-shrink: 0;
+}
+
+#nav-logo img {
+  width: 200px;
+  height: auto;
+}
+
+/* Navigation buttons */
+
+#nav-btns ul {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  gap: var(--space-medium);
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+#nav-btns li {
+  margin: 0;
+}
+
+/* Navigation links */
+
+#nav-btns a {
+  display: block;
+
+  padding: var(--space-small) var(--space-medium);
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+
+  border-radius: var(--radius-small);
+
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+#nav-btns a:hover {
+  color: var(--color-text);
+  background-color: var(--color-accent);
+
+  transform: translateY(-2px);
+}
+
+#nav-btns a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Hero section
+   MAINTENANCE NOTE:
+   Hero placement uses Flexbox instead of position absolute.
+
+   Change the background image here if the hero asset is replaced.
+*/
+
+.hero {
+  display: flex;
+  align-items: stretch;
+
+  min-height: var(--hero-height);
+
+  margin-top: var(--space-large);
+  margin-bottom: var(--space-large);
+
+  overflow: hidden;
+
+  background-image:
+    linear-gradient(90deg, rgb(11 13 23 / 25%), rgb(11 13 23 / 5%)),
+    url("images/Planets_hero.webp");
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  border-radius: var(--radius-large);
+}
+
+/* Hero left and right areas */
+
+.hero-left,
+.hero-right {
+  display: flex;
+  flex: 1;
+
+  padding: var(--space-large);
+}
+
+/* Hero main heading
+   Positioned at the bottom-left through Flexbox.
+
+   MAINTENANCE NOTE:
+   max-width in ch limits the text width and allows natural wrapping
+   without inserting manual line breaks in HTML.
+*/
+
+.hero-left {
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
+.hero-left h1 {
+  width: fit-content;
+  max-width: 9ch;
+
+  margin: 0;
+  padding: var(--space-small) var(--space-medium);
+
+  background-color: var(--color-surface-transparent);
+  color: var(--color-text);
+
+  font-size: var(--font-size-hero);
+  line-height: 1;
+
+  border-radius: var(--radius-small);
+}
+
+/* Hero secondary content
+   Text and button are centered inside the right half.
+*/
+
+.hero-right {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: var(--space-medium);
+
+  text-align: center;
+}
+
+.hero-right p {
+  max-width: 32ch;
+
+  margin: 0;
+  padding: var(--space-small) var(--space-medium);
+
+  background-color: var(--color-surface-transparent);
+  color: var(--color-text);
+
+  border-radius: var(--radius-small);
+}
+
+/* Global button style */
+
+.btn {
+  display: inline-block;
+
+  padding: var(--space-small) var(--space-medium);
+
+  background-color: var(--color-accent);
+  color: var(--color-text);
+
+  border: 0;
+  border-radius: var(--radius-small);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--color-accent-hover);
+
+  transform: translateY(-2px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* Shared internal section layout
+   MAINTENANCE NOTE:
+   Flexbox controls the placement inside ordinary content sections.
+   Used by sections that do not require a specialized layout.
+*/
+
+.section-layout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: var(--space-large);
+}
+
+/* Shared section text
+   MAINTENANCE NOTE:
+   Standard padding creates consistent internal spacing
+   for text placed inside half-section layouts.
+*/
+
+.section-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: var(--space-medium);
+
+  padding: var(--space-large);
+}
+
+.section-text h3 {
+  margin: 0;
+
+  font-size: var(--font-size-heading);
+}
+
+.section-text p {
+  max-width: var(--half-section-paragraph-max-width);
+
+  margin: 0;
+
+  color: var(--color-text-muted);
+}
+
+/* Shared section images */
+
+.section-image {
+  display: flex;
+  flex: 1;
+
+  overflow: hidden;
+
+  border-radius: var(--radius-large);
+}
+
+.section-image img {
+  width: 100%;
+  height: 350px;
+
+  object-fit: cover;
+}
+
+/* Section 1
+   MAINTENANCE NOTE:
+   Section is divided into two equal areas using Flexbox.
+
+   Left half contains three overlapping layers:
+   Layer 0 = background/shadow box.
+   Layer 1 = vertical image 1.
+   Layer 2 = image 2 rotated 90 degrees clockwise.
+
+   Right half contains h3 and paragraph.
+*/
+
+.section1-layout {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-large);
+}
+
+/* Section 1 - Left half */
+
+.section1-images {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  /*
+    Provides additional vertical room for image 1
+    after the image is moved downward by 15%.
+  */
+
+  padding-bottom: calc(var(--section1-layer-height) * 0.15);
+}
+
+/* Common dimensions for image layers */
+
+.section1-images img {
+  width: var(--section1-layer-width);
+  height: var(--section1-layer-height);
+
+  flex-shrink: 0;
+
+  object-fit: cover;
+
+  border-radius: var(--radius-large);
+}
+
+/* ========================================
+   LAYER 0 - Background / drop shadow box
+
+   The shadow box is the reference layer.
+   It remains at the upper-left of the
+   image composition.
+   ======================================== */
+
+.image-shadow-box {
+  width: var(--section1-layer-width);
+  height: var(--section1-layer-height);
+
+  flex-shrink: 0;
+
+  background-color: var(--color-accent);
+
+  border-radius: var(--radius-large);
+
+  box-shadow: 12px 12px 25px rgb(0 0 0 / 40%);
+
+  z-index: 0;
+}
+
+/* ========================================
+   LAYER 1 - First vertical image
+
+   Negative margin places image 1 over the
+   shadow box.
+
+   translate moves image 1:
+   X = 15% right
+   Y = 15% down
+   ======================================== */
+
+.section1-image-1 {
+  margin-left: calc(var(--section1-layer-width) * -1);
+
+  transform: translate(15%, 15%);
+
+  z-index: 1;
+}
+
+/* ========================================
+   LAYER 2 - Second image
+
+   Negative margin returns image 2 into
+   the existing layered composition.
+
+   rotate(90deg) rotates clockwise.
+   translate provides X/Y adjustment.
+
+   MAINTENANCE NOTE:
+   Transform functions are applied from
+   right to left. The image is rotated,
+   then translated.
+   ======================================== */
+
+.section1-image-2 {
+  margin-left: calc(var(--section1-layer-width) * -0.5);
+
+  transform: translate(15%, -35%) rotate(90deg);
+
+  transform-origin: center;
+
+  z-index: 2;
+}
+
+/* Section 1 - Right half
+   MAINTENANCE NOTE:
+   Uses the same internal padding as other half-section
+   text areas for consistent alignment.
+*/
+
+.section1-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: var(--space-medium);
+
+  padding: var(--space-large);
+
+  min-width: 0;
+}
+
+.section1-text h3 {
+  margin: 0;
+
+  font-size: var(--font-size-heading);
+}
+
+.section1-text p {
+  max-width: var(--half-section-paragraph-max-width);
+
+  margin: 0;
+
+  color: var(--color-text-muted);
+
+  line-height: 1.6;
+}
+
+/* Section 2 */
+
+/* Section 2 - embedded video */
+
+.section2 .video-placeholder {
+  display: flex;
+  flex: 1;
+
+  overflow: hidden;
+
+  background-color: var(--color-bg);
+
+  border-radius: var(--radius-large);
+}
+
+/* Video fills its Flexbox container */
+
+.video-placeholder video {
+  display: block;
+
+  width: 100%;
+  height: 350px;
+
+  object-fit: cover;
+
+  border-radius: var(--radius-large);
+}
+
+/* Section 3 */
+
+.section3 .section-layout {
+  align-items: stretch;
+}
+
+/* Footer */
+
+.site-footer {
+  margin-top: var(--space-section);
+
+  padding: var(--space-large) var(--page-padding);
+
+  background-color: var(--color-surface);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: var(--space-large);
+
+  width: 100%;
+  max-width: var(--max-width);
+
+  margin: 0 auto;
+}
+
+.footer-content p {
+  margin: 0;
+
+  color: var(--color-text-muted);
+}
+
+.footer-links {
+  display: flex;
+
+  gap: var(--space-large);
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--color-text-muted);
+
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--color-accent-hover);
+}
+
+.footer-links a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
